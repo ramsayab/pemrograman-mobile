@@ -10,6 +10,25 @@ Kerangka Flutter dan FastAPI untuk praktikum Flutter Pertemuan 8.
 4. Periksa layanan dengan `docker compose ps`. Tunggu MySQL berstatus `healthy`.
 5. Buka `http://localhost:9000/health`, `http://localhost:9000/docs`, dan Adminer di `http://localhost:8081`.
 
+GraphQL tersedia di `http://localhost:9000/graphql` (GraphiQL). Contoh query:
+
+```graphql
+query {
+  pesan
+  semuaCatatan { id isi dibuatPada }
+}
+```
+
+Contoh mutation:
+
+```graphql
+mutation {
+  tambahCatatan(isi: "Mulai menabung") { id isi dibuatPada }
+}
+```
+
+Tabel `catatan` dibuat otomatis saat API mulai berjalan. Di aplikasi Flutter, buka **Contoh GraphQL** untuk menjalankan query dan mutation tersebut.
+
 Login Adminer: sistem **MySQL**, server **mysql**, pengguna/password dari `.env`, database sesuai `MYSQL_DATABASE`.
 
 Hentikan layanan dengan `docker compose down`. Data database tersimpan di volume Compose; `docker compose down -v` menghapus volume itu.

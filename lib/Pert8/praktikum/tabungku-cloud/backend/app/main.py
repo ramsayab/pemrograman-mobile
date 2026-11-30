@@ -3,10 +3,19 @@ import os
 
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
+from strawberry.fastapi import GraphQLRouter
 
-from .database import engine
+from .database import Base, engine
+from . import models  # noqa: F401 — register ORM models before create_all.
+from .graphql_schema import schema
 
 app = FastAPI(title="TabungKu API", version="0.1.0")
+app.include_router(GraphQLRouter(schema), prefix="/graphql")
+
+
+@app.on_event("startup")
+def siapkan_tabel():
+    Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def beranda():
