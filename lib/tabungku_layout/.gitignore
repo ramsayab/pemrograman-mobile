@@ -1,0 +1,15 @@
+# Local credentials
+.env
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.py[cod]
+
+# Flutter-generated output (Flutter project has its own ignore file too)
+flutter/.dart_tool/
+flutter/build/
+flutter/.flutter-plugins-dependencies
+/build/
+/flutter/android/**/build/
