@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:tabungku/data/cache_store.dart';
 import 'package:tabungku/models/pengguna.dart';
 import 'package:tabungku/services/api_client.dart';
 import 'package:tabungku/services/api_exception.dart';
@@ -19,8 +20,11 @@ const _profil = {
 
 void main() {
   late MemoryTokenStorage storage;
+  late CacheStore oldCacheStore;
 
   setUp(() {
+    oldCacheStore = cacheStore;
+    cacheStore = MemoryCacheStore();
     storage = MemoryTokenStorage();
     penyimpanToken = storage;
     accessToken = null;
@@ -29,6 +33,7 @@ void main() {
   });
 
   tearDown(() {
+    cacheStore = oldCacheStore;
     accessToken = null;
     refreshToken = null;
     pengguna.value = null;
@@ -95,7 +100,7 @@ void main() {
       expect(jsonDecode(request.body),{'target_harian':500000});
       return http.Response(jsonEncode({..._profil,'target_harian':500000}),200);
     });
-    final updated=await AuthApi(client:client).ubahTarget(500000);
+    final updated=await AuthApi(client:ApiClient(client)).ubahTarget(500000);
     expect(updated.targetHarian,500000);
     expect(pengguna.value?.targetHarian,500000);
     expect(jsonDecode((await storage.baca(kunciPengguna))!)['target_harian'],500000);

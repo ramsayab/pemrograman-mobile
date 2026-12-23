@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:tabungku/config/api_config.dart';
+import 'package:tabungku/data/cache_store.dart';
 import 'package:tabungku/models/pengguna.dart';
 import 'package:tabungku/services/api_client.dart';
 import 'package:tabungku/services/token_storage.dart';
@@ -12,8 +13,11 @@ import 'package:tabungku/state/sesi.dart';
 
 void main() {
   late MemoryTokenStorage storage;
+  late CacheStore oldCacheStore;
 
   setUp(() async {
+    oldCacheStore = cacheStore;
+    cacheStore = MemoryCacheStore();
     storage = MemoryTokenStorage();
     penyimpanToken = storage;
     await simpanSesi(
@@ -30,6 +34,7 @@ void main() {
 
   tearDown(() async {
     await hapusSesi();
+    cacheStore = oldCacheStore;
     penyimpanToken = const SecureTokenStorage();
   });
 

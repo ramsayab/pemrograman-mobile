@@ -25,15 +25,15 @@ class _BerandaPageState extends State<BerandaPage> {
     final hasil=await Future.wait([repo.pada(tanggal,q:_query),repo.ringkasan(tanggal)]);
     return _DataHari(hasil[0] as List<Kegiatan>,hasil[1] as Ringkasan);
   }
-  void _muat(){setState(()=>_future=_ambil());}
-  Future<void> _tarikSegarkan() async { final f=_ambil();setState(()=>_future=f);try{await f;}catch(_){} }
+  void _muat(){setState((){_future=_ambil();});}
+  Future<void> _tarikSegarkan() async { final f=_ambil();setState((){_future=f;});try{await f;}catch(_){} }
   Future<void> _jalankan(Future<void> Function() aksi) async {try{await aksi();}catch(e){if(mounted)tampilkanGalat(context,e);}}
   Future<void> _form([Kegiatan? item]) async {final saved=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>FormKegiatanPage(initial:item)));if(saved==true)_muat();}
   Future<void> _hapus(Kegiatan k) async {await _jalankan(()=>repo.hapus(k.id!));}
   Future<void> _centangOptimistis(Kegiatan k) async {
     final old=_future;
-    setState(()=>_future=old.then((d)=>_DataHari(d.items.map((x)=>x.id==k.id?Kegiatan.fromJson({...x.toJson(),'id':x.id,'selesai':!x.selesai}):x).toList(),d.ringkasan)));
-    try{await repo.setSelesai(k,!k.selesai);}catch(e){if(mounted){setState(()=>_future=old);tampilkanGalat(context,e);}}
+    setState((){_future=old.then((d)=>_DataHari(d.items.map((x)=>x.id==k.id?Kegiatan.fromJson({...x.toJson(),'id':x.id,'selesai':!x.selesai}):x).toList(),d.ringkasan));});
+    try{await repo.setSelesai(k,!k.selesai);}catch(e){if(mounted){setState((){_future=old;});tampilkanGalat(context,e);}}
   }
   @override Widget build(BuildContext context)=>Scaffold(
     appBar:AppBar(title:const Text('Hari Ini'),actions:[IconButton(tooltip:'Tambah kegiatan',onPressed:()=>_form(),icon:const Icon(Icons.add_circle_outline))]),

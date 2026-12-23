@@ -15,8 +15,9 @@ abstract interface class CacheStore {
 
 /// Production cache: a small SQLite DB separate from app data.
 class SqliteCacheStore implements CacheStore {
-  SqliteCacheStore({DatabaseFactory? factory}) : _factory = factory ?? databaseFactory;
-  final DatabaseFactory _factory;
+  SqliteCacheStore({DatabaseFactory? factory}) : _overrideFactory = factory;
+  final DatabaseFactory? _overrideFactory;
+  DatabaseFactory get _factory => _overrideFactory ?? databaseFactory;
   Database? _db;
   Future<Database> get database async => _db ??= await _factory.openDatabase(
     join(await _factory.getDatabasesPath(), 'tabungku_cache.db'),

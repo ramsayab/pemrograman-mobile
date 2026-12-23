@@ -7,8 +7,9 @@ import '../utils/format.dart';
 
 /// SQLite implementation retained for the local mode and older exercises.
 class DbHelper {
-  DbHelper({DatabaseFactory? factory}) : _factory = factory ?? databaseFactory;
-  final DatabaseFactory _factory;
+  DbHelper({DatabaseFactory? factory}) : _overrideFactory = factory;
+  final DatabaseFactory? _overrideFactory;
+  DatabaseFactory get _factory => _overrideFactory ?? databaseFactory;
   Database? _database;
 
   Future<Database> get database async => _database ??= await _factory.openDatabase(
